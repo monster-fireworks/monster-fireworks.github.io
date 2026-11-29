@@ -436,6 +436,7 @@ const IMG = {smokeCover:"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
 const $ = id => document.getElementById(id);
 const pic = (k, alt, cls) => `<img class="${cls}" src="${IMG[k]}" alt="${alt}">`;
 const wa = m => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(m);
+const mail = (subj, body) => "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
 
 let cur = "green";
 const model = () => models().find(m => m.id === cur);
@@ -493,7 +494,7 @@ function applyLang(){
   $("stock").textContent = CONFIG.inStock ? t("in_stock") : t("out_stock");
   $("aboutT").textContent = t("about"); $("fAbout").textContent = t("about");
   $("copy").textContent = "© " + new Date().getFullYear() + " " + CONFIG.brand + ". " + t("copy");
-  $("wsale").href = wa(t("wa_msg"));
+  $("wsale").href = mail(LANG === "pl" ? "Zapytanie o ofertę hurtową" : "Wholesale quote request", t("wa_msg"));
   $("menu").innerHTML = `<li><a href="#home">${t("menu_home")}</a></li><li class="dd"><a href="#hand-flare">${t("menu_products")} ▾</a><ul>` +
     TYPES.map(x => x.ready ? `<li><a href="#${x.id}">${t(x.key)}</a></li>` : `<li><span class="soonli">${t(x.key)} (${t("soon")})</span></li>`).join("") +
     `</ul></li><li><a href="#about">${t("menu_about")}</a></li><li><a href="#contact">${t("menu_contact")}</a></li>`;

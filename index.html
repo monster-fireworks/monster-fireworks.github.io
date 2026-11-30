@@ -182,54 +182,44 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
 @keyframes introFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
 #intro.out{opacity:0;pointer-events:none}
 #introFx{position:absolute;inset:0;width:100%;height:100%;display:block}
-.intro-mark{position:relative;z-index:1;text-align:center;padding:0 16px;pointer-events:none;opacity:0;transform:translateY(14px) scale(.97)}
+.intro-flash{position:absolute;inset:0;pointer-events:none;opacity:0;will-change:opacity;background:radial-gradient(circle at var(--fx,50%) var(--fy,40%),rgba(255,226,180,.4),rgba(255,226,180,.12) 28%,rgba(255,226,180,0) 60%)}
+#intro.burst .intro-flash{animation:introFlash .85s ease-out both}
+@keyframes introFlash{0%{opacity:1}100%{opacity:0}}
+.intro-mark{position:relative;z-index:1;text-align:center;padding:0 16px;pointer-events:none;opacity:.001;transform:translateY(14px) scale(.97);will-change:opacity,transform}
 #intro.word .intro-mark{opacity:1;transform:none;transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1)}
 #intro.out .intro-mark{transform:scale(1.03);transition:transform 1s ease}
-#introWord{font:700 clamp(46px,10.5vw,132px)/1.02 "Barlow Condensed",Impact,sans-serif;letter-spacing:.07em;color:#eef5f7;text-shadow:0 0 .5em rgba(255,200,120,.28)}
+#introWord{font:700 clamp(46px,10.5vw,132px)/1.02 "Barlow Condensed",Impact,sans-serif;letter-spacing:.07em;color:#eef5f7;text-shadow:0 0 .35em rgba(255,200,120,.25)}
 .intro-line{height:2px;margin:clamp(14px,2.4vw,24px) auto 0;width:min(560px,72%);background:linear-gradient(90deg,#3be536,#ffd400,#ff8a1f,#ff3b4e,#ff4fb8,#a35cf0,#3aa8ff);box-shadow:0 0 22px rgba(255,255,255,.18);transform:scaleX(0)}
 #intro.line .intro-line{transform:scaleX(1);transition:transform .9s cubic-bezier(.77,0,.18,1)}
 
 
-/* ===== Page transition (flare wipe) ===== */
-#pt{position:fixed;inset:0;z-index:9000;pointer-events:none;visibility:hidden}
-#pt.on{visibility:visible;pointer-events:auto}
-.pt-panel{--tc:#3be536;position:absolute;inset:0;display:grid;place-items:center;transform:translateX(-130%);background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--tc) 14%,#05080a) 0,#05080a 62%)}
-.pt-panel::before,.pt-panel::after{content:"";position:absolute;top:0;bottom:0;width:4px;background:var(--tc);box-shadow:0 0 30px 7px var(--tc)}
-.pt-panel::after{right:-4px}.pt-panel::before{left:-4px}
-#pt.in .pt-panel{transform:none;transition:transform .42s cubic-bezier(.77,0,.18,1)}
-#pt.out .pt-panel{transform:translateX(130%);transition:transform .55s cubic-bezier(.77,0,.18,1)}
-.pt-name{font:700 clamp(34px,7.5vw,76px)/1.1 "Barlow Condensed",Impact,sans-serif;letter-spacing:.09em;color:#fff;text-align:center;padding:0 16px;opacity:0;transform:translateY(14px);text-shadow:0 0 26px var(--tc)}
-#pt.in .pt-name{opacity:1;transform:none;transition:opacity .3s ease .28s,transform .4s cubic-bezier(.2,.7,.2,1) .28s}
-#pt.out .pt-name{opacity:0;transition:opacity .2s ease}
-
 /* ===== Entrance of the page that was just opened ===== */
 @keyframes ptRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes heroTitle{from{opacity:0;letter-spacing:.2em;filter:blur(10px)}to{opacity:1;letter-spacing:.07em;filter:none}}
-@keyframes stageOpen{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
-@keyframes stageGlow{0%{box-shadow:0 0 0 0 transparent}35%{box-shadow:0 0 70px 6px var(--glow)}100%{box-shadow:0 0 0 0 transparent}}
-#v-product.enter .crumbs{animation:ptRise .6s cubic-bezier(.2,.7,.2,1) calc(var(--dl,0s) + .05s) both}
-#v-product.enter h1{animation:ptRise .6s cubic-bezier(.2,.7,.2,1) calc(var(--dl,0s) + .12s) both}
-#v-product.enter .lead{animation:ptRise .6s cubic-bezier(.2,.7,.2,1) calc(var(--dl,0s) + .2s) both}
-#v-product.enter .stage{animation:stageOpen .95s cubic-bezier(.77,0,.18,1) calc(var(--dl,0s) + .1s) both}
-#v-product.enter .stagewrap{animation:stageGlow 1.6s ease-out calc(var(--dl,0s) + .5s) both}
-#v-product.enter .nav-arrow,#v-product.enter .counter{animation:ptRise .6s cubic-bezier(.2,.7,.2,1) calc(var(--dl,0s) + .8s) both}
-#v-product.enter .nav-arrow{animation-name:none}
-#v-product.enter .picker{animation:ptRise .6s cubic-bezier(.2,.7,.2,1) calc(var(--dl,0s) + .55s) both}
-#v-product.enter .info>*{animation:ptRise .6s cubic-bezier(.2,.7,.2,1) both}
-#v-product.enter .info>*:nth-child(1){animation-delay:calc(var(--dl,0s) + .3s)}
-#v-product.enter .info>*:nth-child(2){animation-delay:calc(var(--dl,0s) + .38s)}
-#v-product.enter .info>*:nth-child(3){animation-delay:calc(var(--dl,0s) + .46s)}
-#v-product.enter .info>*:nth-child(n+4){animation-delay:calc(var(--dl,0s) + .54s)}
-#v-home.enter .homehero h1{animation:heroTitle 1.05s cubic-bezier(.2,.7,.2,1) calc(var(--dl,0s) + .1s) both}
-#v-home.enter .homehero p{animation:ptRise .7s cubic-bezier(.2,.7,.2,1) calc(var(--dl,0s) + .4s) both}
-#v-home.enter .homehero .btn{animation:ptRise .7s cubic-bezier(.2,.7,.2,1) calc(var(--dl,0s) + .55s) both}
-#v-home.enter section h2{animation:ptRise .7s cubic-bezier(.2,.7,.2,1) calc(var(--dl,0s) + .7s) both}
-#v-home.enter .type{animation:ptRise .7s cubic-bezier(.2,.7,.2,1) calc(var(--dl,0s) + .8s) both}
-#v-home.enter .type:nth-child(2){animation-delay:calc(var(--dl,0s) + .92s)}
-#v-home.enter .type:nth-child(n+3){animation-delay:calc(var(--dl,0s) + 1.04s)}
+html.after-intro #v-home.enter .homehero h1{animation:heroTitle 1.05s cubic-bezier(.2,.7,.2,1) calc(var(--dl,0s) + .1s) both}
+html.after-intro #v-home.enter .homehero p{animation:ptRise .7s cubic-bezier(.2,.7,.2,1) calc(var(--dl,0s) + .4s) both}
+html.after-intro #v-home.enter .homehero .btn{animation:ptRise .7s cubic-bezier(.2,.7,.2,1) calc(var(--dl,0s) + .55s) both}
 html.after-intro{--dl:.35s}
 @keyframes heroSettle{from{scale:1.07}to{scale:1}}
 html.after-intro .herobg{animation:heroSettle 1.8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.enter.nav{animation:vIn .5s cubic-bezier(.2,.7,.2,1) both}
+.vt-out{opacity:0;transform:translateY(10px);transition:opacity .22s ease,transform .22s ease}
+
+/* ===== Scroll effects: progress bar, hero parallax, direction-aware reveals ===== */
+#sp{position:fixed;top:0;left:0;right:0;height:3px;z-index:50;pointer-events:none;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#3be536,#ffd400,#ff8a1f,#ff3b4e,#ff4fb8,#a35cf0,#3aa8ff);box-shadow:0 0 12px rgba(255,212,0,.35)}
+.rv{opacity:0;transform:translate(var(--tx,0),var(--ty,46px)) scale(var(--sc,1));transition:opacity .8s cubic-bezier(.2,.7,.2,1) calc(var(--i,0) * 70ms),transform .95s cubic-bezier(.2,.7,.2,1) calc(var(--i,0) * 70ms),clip-path .95s cubic-bezier(.77,0,.18,1) calc(var(--i,0) * 70ms)}
+.rv[data-d="t"]{--ty:-46px}
+.rv[data-rv="l"]{--tx:-42px;--ty:0px}
+.rv[data-rv="r"]{--tx:42px;--ty:0px}
+.rv[data-rv="zoom"]{--sc:.93}
+.rv[data-rv="mask"]{--ty:16px;clip-path:inset(0 100% 0 0)}
+.rv.in{opacity:1;transform:none}
+.rv.in[data-rv="mask"]{clip-path:inset(0 0 0 0)}
+section h2::after{content:"";display:block;height:3px;width:0;margin-top:10px;background:var(--accent);transition:width .8s cubic-bezier(.2,.7,.2,1) .35s}
+section h2.in::after{width:56px}
+.type .ph img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+a.type:hover .ph img{transform:scale(1.07)}
 @media (prefers-reduced-motion:reduce){
 #intro,#pt{display:none!important}
 .enter,.enter *{animation:none!important}
@@ -237,8 +227,7 @@ html.intro-lock,html.intro-lock body{overflow:auto}}
 </style>
 </head>
 <body data-color="green">
-<div id="intro" role="presentation"><canvas id="introFx"></canvas><div class="intro-mark"><div id="introWord"></div><div class="intro-line"></div></div></div>
-<div id="pt" aria-hidden="true"><div class="pt-panel" id="ptPanel"><span class="pt-name" id="ptName"></span></div></div>
+<div id="intro" role="presentation"><canvas id="introFx"></canvas><div class="intro-flash"></div><div class="intro-mark"><div id="introWord"></div><div class="intro-line"></div></div></div>
 <noscript><style>#intro,#pt{display:none!important}html.intro-lock,html.intro-lock body{overflow:auto}</style></noscript>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="tube" x1="0" x2="1"><stop offset="0" stop-color="#d8dde0"/><stop offset=".35" stop-color="#fff"/><stop offset=".7" stop-color="#f1f3f4"/><stop offset="1" stop-color="#c9cfd3"/></linearGradient></defs></svg>
 
@@ -489,6 +478,7 @@ function applyLang(){
     ? `<a class="type" href="#${x.id}"><div class="ph">${pic(x.img, t(x.key), "")}</div><div class="tx"><h3>${t(x.key)}</h3><small>${LANG === "pl" ? x.en + " · " : ""}${t("models_n")(PRODUCTS[x.id].models.length)}</small></div></a>`
     : `<div class="type soon"><div class="ph">${x.img ? pic(x.img, t(x.key), "") + `<span class="badge">${t("soon")}</span>` : `<span>${t("soon")}</span>`}</div><div class="tx"><h3>${t(x.key)}</h3>${LANG === "pl" ? `<small>${x.en}</small>` : ""}</div></div>`).join("");
   applyProduct();
+  rvRefresh();
 }
 document.querySelectorAll("#lang button").forEach(b => b.addEventListener("click", () => {
   LANG = b.dataset.l;
@@ -516,42 +506,61 @@ function doRoute(){
 }
 let ptBusy = false, ptQueued = false, ptSwapped = false, firstRoute = true;
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-function enter(v){                      // play the entrance animation of the page that was just opened
+function enter(v, nav){                      // play the entrance animation of the page that was just opened
   const el = VIEWS[v]; if (!el || REDUCED) return;
-  el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter");
-  setTimeout(() => el.classList.remove("enter"), 2600);
+  el.classList.remove("enter", "nav"); void el.offsetWidth; el.classList.add("enter"); if (nav) el.classList.add("nav");
+  setTimeout(() => el.classList.remove("enter", "nav"), 2600);
 }
-function ptLabel(target){               // name + glow colour shown on the wipe
-  $("ptPanel").style.setProperty("--tc", PRODUCTS[target] ? PRODUCTS[target].models[0].hex : "#3be536");
-  $("ptName").textContent = target === "home" ? CONFIG.brand : t(TYPES.find(x => x.id === target).key);
-}
-function pageTransition(target){
-  ptBusy = true; ptSwapped = false;
-  const pt = $("pt");
-  ptLabel(target);
-  pt.className = "on"; void pt.offsetWidth; pt.classList.add("in");
-  setTimeout(() => {                    // screen is covered: swap the page underneath
-    ptSwapped = true;
-    doRoute();
-    requestAnimationFrame(() => {
-      pt.classList.remove("in"); pt.classList.add("out");
-      enter(target);
-      setTimeout(() => {
-        pt.className = ""; ptBusy = false;
-        if (ptQueued) { ptQueued = false; route(); }
-      }, 620);
-    });
-  }, 700);
+function pageTransition(target){        // simple fade: current page out, swap, new page fades up
+  ptBusy = true;
+  const old = VIEWS[view]; old.classList.add("vt-out");
+  setTimeout(() => {
+    doRoute(); old.classList.remove("vt-out"); enter(target, true);
+    ptBusy = false;
+    if (ptQueued) { ptQueued = false; route(); }
+  }, 230);
 }
 function route(){
   const h = location.hash.slice(1);
-  if (ptBusy) { ptQueued = true; if (!ptSwapped) ptLabel(wanted()); return; }
+  if (ptBusy) { ptQueued = true; return; }
   const target = wanted();
   if (firstRoute || REDUCED || target === view) { firstRoute = false; doRoute(); return; }
   closeMenu();
   pageTransition(target);
 }
 addEventListener("hashchange", route);
+
+/* ===== Scroll effects ===== */
+const RV = [["section h2","mask"],[".type","zoom"],[".specs","up"],[".steps li","l"],[".safe li","r"],[".related .card","zoom"],["#aboutT","up"],[".cta .wrap > *","up"],["footer .cols > *","up"]];
+let rvIO = null;
+function rvRefresh(){                   // tag new elements (also after a language change re-renders them)
+  if (REDUCED || !rvIO) return;
+  RV.forEach(([sel, v]) => document.querySelectorAll(sel).forEach((el, i) => {
+    if (el.dataset.rv) return;
+    el.dataset.rv = v; el.classList.add("rv"); el.style.setProperty("--i", i % 4); rvIO.observe(el);
+  }));
+}
+(function(){
+  if (REDUCED) return;
+  if ("IntersectionObserver" in window) rvIO = new IntersectionObserver(es => es.forEach(en => {
+    const el = en.target;
+    if (en.isIntersecting) el.classList.add("in");
+    else { el.dataset.d = en.boundingClientRect.top < 0 ? "t" : "b"; el.classList.remove("in"); }   // replays from the side it left, up or down
+  }), { threshold: 0, rootMargin: "0px 0px 12% 0px" });
+  const sp = document.createElement("div"); sp.id = "sp"; document.body.appendChild(sp);
+  let hb = null, hw = null, tick = false;
+  function frame(){
+    tick = false;
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    sp.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0).toFixed(4) + ")";
+    if (view === "home" && y < 900) {   // hero: image drifts slower than the page, text drifts and fades
+      hb = hb || document.querySelector(".herobg"); hw = hw || document.querySelector(".homehero .wrap");
+      if (hb) hb.style.translate = "0 " + (y * .22).toFixed(1) + "px";
+      if (hw) { hw.style.translate = "0 " + (y * .1).toFixed(1) + "px"; hw.style.opacity = Math.max(0, 1 - y / 640).toFixed(3); }
+    }
+  }
+  addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(frame); } }, { passive: true });
+})();
 applyLang();
 route();
 
@@ -564,20 +573,22 @@ route();
   root.classList.add("intro-lock");
   $("introWord").textContent = CONFIG.brand;
 
-  const cv = $("introFx"), ctx = cv.getContext("2d", { alpha: false, desynchronized: true });
+  const cv = $("introFx"), ctx = cv.getContext("2d", { alpha: false });
   const rnd = (a, b) => a + Math.random() * (b - a), TAU = Math.PI * 2;
-  function sprite(rgb, n){                           // pre-rendered glow: one drawImage instead of a gradient per frame
+  function sprite(hex, n){                           // pre-rendered glow dot: drawImage is far cheaper than stroking paths
+    const h = hex.slice(1), v = parseInt(h.length === 3 ? h.replace(/./g, "$&$&") : h, 16), rgb = (v >> 16) + "," + ((v >> 8) & 255) + "," + (v & 255);
     const c = document.createElement("canvas"); c.width = c.height = n;
     const g = c.getContext("2d"), r = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
-    r.addColorStop(0, "rgba(" + rgb + ",1)"); r.addColorStop(.2, "rgba(" + rgb + ",.5)"); r.addColorStop(1, "rgba(" + rgb + ",0)");
+    r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(.18, "rgba(" + rgb + ",.9)"); r.addColorStop(.5, "rgba(" + rgb + ",.25)"); r.addColorStop(1, "rgba(" + rgb + ",0)");
     g.fillStyle = r; g.fillRect(0, 0, n, n); return c;
   }
-  const headSp = sprite("255,214,150", 64), flashSp = sprite("255,226,180", 128);
+  const SP = {}, spr = c => SP[c] || (SP[c] = sprite(c, 32)), headSp = sprite("#ffd696", 64);
+  ["#ffd27a", "#ff5a2b", "#6dff68", "#18a33a", "#fff1c9", "#ffb347", "#fff", "#ffcf85", "#ff8a1f"].forEach(spr);
 
   let W = 0, H = 0, sky = null;
   function fit(){
     W = innerWidth; H = innerHeight;
-    const dpr = Math.max(1, Math.min(devicePixelRatio || 1, 2, Math.sqrt(3.4e6 / (W * H))));
+    const dpr = Math.max(1, Math.min(devicePixelRatio || 1, 1.75, Math.sqrt(2.4e6 / (W * H))));
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     sky = document.createElement("canvas"); sky.width = cv.width; sky.height = cv.height;
@@ -595,23 +606,25 @@ route();
     ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1; ctx.drawImage(sky, 0, 0, W, H);
   }
   fit(); addEventListener("resize", fit);
+  ctx.globalAlpha = .01; for (const k in SP) ctx.drawImage(SP[k], 0, 0, 8, 8); ctx.drawImage(headSp, 0, 0, 8, 8);   // upload textures now, not at the burst
 
   const S = [], LAUNCH = 1150, FIN = 2900;
   let t0 = 0, last = 0, acc = 0, hx = 0, hy = 0, bx = 0, by = 0, bt = 0, sc = 1;
   let burst = false, wordOn = false, lineOn = false, closing = false, dead = false, raf = 0;
 
-  function emit(x, y, vx, vy, life, size, c1, c2, drag, g, tw, split){ S.push({ x, y, px: x, py: y, vx, vy, life, age: 0, size, c1, c2, drag, g, tw, split }); }
+  function emit(x, y, vx, vy, life, size, c1, c2, drag, g, tw, split){ S.push({ x, y, px: x, py: y, vx, vy, life, age: 0, size, s1: spr(c1), s2: spr(c2), drag, g, tw, split }); }
 
   function explode(x, y, now){
     burst = true; bx = x; by = y; bt = now;
+    intro.style.setProperty("--fx", x + "px"); intro.style.setProperty("--fy", y + "px"); intro.classList.add("burst");   // flash runs on the compositor
     sc = Math.min(1.5, Math.max(.55, Math.min(W, H) / 620));
-    for (let i = 0; i < 120; i++) { const a = i / 120 * TAU + rnd(-.04, .04), v = rnd(130, 310) * sc;       // gold peony
-      emit(x, y, Math.cos(a) * v, Math.sin(a) * v, rnd(1300, 1900), rnd(1.3, 2.4), "#ffd27a", "#ff5a2b", 1.8, 200, false, i % 7 === 0); }
-    for (let i = 0; i < 56; i++) { const a = i / 56 * TAU, v = 190 * sc;                                    // crisp green ring
+    for (let i = 0; i < 96; i++) { const a = i / 96 * TAU + rnd(-.04, .04), v = rnd(130, 310) * sc;       // gold peony
+      emit(x, y, Math.cos(a) * v, Math.sin(a) * v, rnd(1300, 1900), rnd(1.3, 2.4), "#ffd27a", "#ff5a2b", 1.8, 200, false, i % 8 === 0); }
+    for (let i = 0; i < 44; i++) { const a = i / 44 * TAU, v = 190 * sc;                                    // crisp green ring
       emit(x, y, Math.cos(a) * v, Math.sin(a) * v, rnd(1300, 1500), 1.8, "#6dff68", "#18a33a", 1.8, 200, false, false); }
-    for (let i = 0; i < 54; i++) { const a = rnd(0, TAU), v = rnd(90, 330) * sc;                              // slow drooping willow
+    for (let i = 0; i < 38; i++) { const a = rnd(0, TAU), v = rnd(90, 330) * sc;                              // slow drooping willow
       emit(x, y, Math.cos(a) * v, Math.sin(a) * v, rnd(1900, 2700), 1.2, "#fff1c9", "#ffb347", 1.05, 150, false, false); }
-    for (let i = 0; i < 36; i++) { const a = rnd(0, TAU), v = rnd(30, 300) * sc;                              // glitter
+    for (let i = 0; i < 26; i++) { const a = rnd(0, TAU), v = rnd(30, 300) * sc;                              // glitter
       emit(x, y, Math.cos(a) * v, Math.sin(a) * v, rnd(800, 1500), rnd(.8, 1.5), "#fff", "#fff", 1.6, 220, true, false); }
   }
 
@@ -637,7 +650,6 @@ route();
 
     if (burst) {
       const tb = now - bt;
-      if (tb < 700) { const k = 1 - tb / 700, R = Math.max(W, H) * .75; ctx.globalAlpha = .42 * k * k; ctx.drawImage(flashSp, bx - R, by - R, R * 2, R * 2); }
       if (tb < 900) { ctx.globalAlpha = (1 - tb / 900) * .5; ctx.lineWidth = 1.5; ctx.strokeStyle = "#fff2d6"; ctx.beginPath(); ctx.arc(bx, by, (1 - Math.exp(-tb / 260)) * Math.min(W, H) * .6, 0, TAU); ctx.stroke(); }
       if (!wordOn && tb >= 320) { wordOn = true; intro.classList.add("word"); }
       if (!lineOn && tb >= 760) { lineOn = true; intro.classList.add("line"); }
@@ -658,8 +670,9 @@ route();
       q.x += q.vx * dt; q.y += q.vy * dt;
       const k = q.age / q.life, a = 1 - k;
       ctx.globalAlpha = a * a * (q.tw ? .5 + Math.random() * .5 : 1);
-      ctx.strokeStyle = k < .55 ? q.c1 : q.c2; ctx.lineWidth = q.size;
-      ctx.beginPath(); ctx.moveTo(q.px, q.py); ctx.lineTo(q.x, q.y); ctx.stroke();
+      const sp = k < .55 ? q.s1 : q.s2, r = q.size * 2.4, ddx = q.x - q.px, ddy = q.y - q.py;
+      ctx.drawImage(sp, q.x - r, q.y - r, r * 2, r * 2);
+      if (ddx * ddx + ddy * ddy > 36) ctx.drawImage(sp, q.x - ddx / 2 - r, q.y - ddy / 2 - r, r * 2, r * 2);   // fill the gap on fast sparks
     }
     raf = requestAnimationFrame(frame);
   }
@@ -668,7 +681,7 @@ route();
     if (closing) return; closing = true;
     intro.classList.add("out");                      // intro dissolves into the page while the hero animates in
     root.classList.add("after-intro");
-    enter(view);
+    enter(view, view !== "home");
     const done = () => { if (dead) return; dead = true; cancelAnimationFrame(raf); intro.remove(); root.classList.remove("intro-lock"); removeEventListener("resize", fit); };
     intro.addEventListener("transitionend", e => { if (e.target === intro && e.propertyName === "opacity") done(); });
     setTimeout(done, 1500);

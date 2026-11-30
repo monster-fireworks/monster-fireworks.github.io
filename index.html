@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Monster Fireworks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0a0e11;--surface:#10161b;--ink:#e9eff1;--muted:#8e9ea6;--line:#1e2a31;--grid:rgba(255,255,255,.045);--deep:#05080a;--deep-ink:#e9eff1;color-scheme:dark;
@@ -175,35 +176,19 @@ a.type:hover{border-color:var(--muted)}
 .swatches{gap:12px}.sw{width:42px;height:42px}
 @media (max-width:780px){.swatches{gap:14px;max-width:300px;margin-inline:auto}.sw{width:40px;height:40px}}
 
-/* ===== Intro animation ===== */
+/* ===== Intro: a rocket climbs the night sky and bursts ===== */
 html.intro-lock,html.intro-lock body{overflow:hidden}
-#intro{position:fixed;inset:0;z-index:9999;background:#05080a;display:grid;place-items:center;cursor:pointer;will-change:transform;transition:transform .95s cubic-bezier(.77,0,.18,1);animation:introFailsafe .01s linear 8s forwards}
-#intro::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:4px;background:linear-gradient(90deg,#3be536,#ffd400,#ff8a1f,#ff3b4e,#ff4fb8,#a35cf0,#3aa8ff)}
-#intro.out::after{box-shadow:0 0 26px 5px rgba(255,212,0,.45)}
-#intro.out{transform:translateY(-115%);pointer-events:none}
+#intro{position:fixed;inset:0;z-index:9999;background:#02050a;display:grid;place-items:center;cursor:pointer;will-change:opacity;transition:opacity 1s cubic-bezier(.4,0,.2,1);animation:introFailsafe .01s linear 11s forwards}
 @keyframes introFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+#intro.out{opacity:0;pointer-events:none}
 #introFx{position:absolute;inset:0;width:100%;height:100%;display:block}
-.intro-flash{position:absolute;left:50%;top:45%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.5) 0,rgba(255,255,255,.14) 22%,rgba(255,255,255,0) 52%);opacity:0;pointer-events:none}
-#intro.word .intro-flash{animation:introFlash .8s ease-out both}
-.intro-ring{position:absolute;left:50%;top:45%;width:100vmax;height:100vmax;margin:-50vmax 0 0 -50vmax;border-radius:50%;border:2px solid rgba(255,255,255,.7);opacity:0;pointer-events:none}
-#intro.word .intro-ring{animation:introRing 1.3s cubic-bezier(.1,.6,.2,1) both}
-@keyframes introRing{0%{opacity:.9;transform:scale(0)}100%{opacity:0;transform:scale(1)}}
-@keyframes introFlash{0%{opacity:1;transform:scale(.08)}100%{opacity:0;transform:scale(1)}}
-.intro-mark{position:relative;z-index:1;text-align:center;padding:0 16px;pointer-events:none;transition:opacity .5s ease,transform .7s cubic-bezier(.77,0,.18,1)}
-#intro.out .intro-mark{opacity:0;transform:translateY(-40px)}
-#introWord{display:flex;flex-wrap:wrap;justify-content:center;column-gap:.32em;font:700 clamp(46px,10.5vw,132px)/1.02 "Barlow Condensed",Impact,sans-serif;letter-spacing:.07em;color:#eef5f7}
-.iw{display:flex}
-.il{display:inline-block;opacity:0;will-change:transform,opacity,filter}
-#intro.word .il{animation:introLetter .85s cubic-bezier(.2,.7,.2,1) var(--d,0ms) both}
-@keyframes introLetter{
-0%{opacity:0;transform:translateY(.3em) scale(1.1);filter:blur(14px);color:var(--lc);text-shadow:0 0 0 transparent}
-55%{opacity:1;filter:blur(0);color:var(--lc);text-shadow:0 0 .35em var(--lc),0 0 .9em var(--lc)}
-100%{opacity:1;transform:none;filter:none;color:#eef5f7;text-shadow:0 0 .5em rgba(255,255,255,.16)}}
-.intro-line{height:3px;margin:clamp(14px,2.4vw,26px) auto 0;width:min(560px,72%);background:linear-gradient(90deg,#3be536,#ffd400,#ff8a1f,#ff3b4e,#ff4fb8,#a35cf0,#3aa8ff);transform:scaleX(0);transform-origin:left center;box-shadow:0 0 22px rgba(255,255,255,.16)}
-#intro.line .intro-line{transform:scaleX(1);transition:transform .85s cubic-bezier(.77,0,.18,1)}
-#introSkip{position:absolute;z-index:2;bottom:calc(22px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:none;border:1px solid rgba(255,255,255,.2);color:var(--muted);font:500 14px/1 "IBM Plex Sans",Arial,sans-serif;padding:9px 18px;border-radius:999px;cursor:pointer;transition:color .2s,border-color .2s}
-#introSkip:hover{color:#fff;border-color:rgba(255,255,255,.5)}
-#intro.out #introSkip{opacity:0}
+.intro-mark{position:relative;z-index:1;text-align:center;padding:0 16px;pointer-events:none;opacity:0;transform:translateY(14px) scale(.97)}
+#intro.word .intro-mark{opacity:1;transform:none;transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1)}
+#intro.out .intro-mark{transform:scale(1.03);transition:transform 1s ease}
+#introWord{font:700 clamp(46px,10.5vw,132px)/1.02 "Barlow Condensed",Impact,sans-serif;letter-spacing:.07em;color:#eef5f7;text-shadow:0 0 .5em rgba(255,200,120,.28)}
+.intro-line{height:2px;margin:clamp(14px,2.4vw,24px) auto 0;width:min(560px,72%);background:linear-gradient(90deg,#3be536,#ffd400,#ff8a1f,#ff3b4e,#ff4fb8,#a35cf0,#3aa8ff);box-shadow:0 0 22px rgba(255,255,255,.18);transform:scaleX(0)}
+#intro.line .intro-line{transform:scaleX(1);transition:transform .9s cubic-bezier(.77,0,.18,1)}
+
 
 /* ===== Page transition (flare wipe) ===== */
 #pt{position:fixed;inset:0;z-index:9000;pointer-events:none;visibility:hidden}
@@ -243,6 +228,8 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
 #v-home.enter .type:nth-child(2){animation-delay:calc(var(--dl,0s) + .92s)}
 #v-home.enter .type:nth-child(n+3){animation-delay:calc(var(--dl,0s) + 1.04s)}
 html.after-intro{--dl:.35s}
+@keyframes heroSettle{from{scale:1.07}to{scale:1}}
+html.after-intro .herobg{animation:heroSettle 1.8s cubic-bezier(.2,.7,.2,1) both}
 @media (prefers-reduced-motion:reduce){
 #intro,#pt{display:none!important}
 .enter,.enter *{animation:none!important}
@@ -250,7 +237,7 @@ html.intro-lock,html.intro-lock body{overflow:auto}}
 </style>
 </head>
 <body data-color="green">
-<div id="intro" role="presentation"><canvas id="introFx"></canvas><div class="intro-flash"></div><div class="intro-ring"></div><div class="intro-mark"><div id="introWord"></div><div class="intro-line"></div></div><button type="button" id="introSkip">Skip</button></div>
+<div id="intro" role="presentation"><canvas id="introFx"></canvas><div class="intro-mark"><div id="introWord"></div><div class="intro-line"></div></div></div>
 <div id="pt" aria-hidden="true"><div class="pt-panel" id="ptPanel"><span class="pt-name" id="ptName"></span></div></div>
 <noscript><style>#intro,#pt{display:none!important}html.intro-lock,html.intro-lock body{overflow:auto}</style></noscript>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="tube" x1="0" x2="1"><stop offset="0" stop-color="#d8dde0"/><stop offset=".35" stop-color="#fff"/><stop offset=".7" stop-color="#f1f3f4"/><stop offset="1" stop-color="#c9cfd3"/></linearGradient></defs></svg>
@@ -511,16 +498,21 @@ document.querySelectorAll("#lang button").forEach(b => b.addEventListener("click
 
 const closeMenu = () => { $("nav").classList.remove("open"); $("burger").setAttribute("aria-expanded", "false"); };
 $("burger").addEventListener("click", () => { const o = $("nav").classList.toggle("open"); $("burger").setAttribute("aria-expanded", o); });
+function wanted(){
+  const h = location.hash.slice(1), sv = history.state && history.state.view;
+  return VIEWS[h] ? h : !h ? "home" : (VIEWS[sv] ? sv : view);
+}
 function doRoute(){
   const h = location.hash.slice(1);
-  if (VIEWS[h]) view = h;
+  view = wanted();
   if (PRODUCTS[view] && prod !== view) { prod = view; cur = models()[0].id; applyProduct(); }
   const shown = VIEWS[view];
   new Set(Object.values(VIEWS)).forEach(el => el.hidden = el !== shown);
   setTitle();
-  if (VIEWS[h]) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  if (!h || VIEWS[h]) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   else if (h && $(h)) $(h).scrollIntoView();
   closeMenu();
+  try { history.replaceState({ view }, ""); } catch (e) {}   // remember which page this history entry showed
 }
 let ptBusy = false, ptQueued = false, ptSwapped = false, firstRoute = true;
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -553,8 +545,8 @@ function pageTransition(target){
 }
 function route(){
   const h = location.hash.slice(1);
-  if (ptBusy) { ptQueued = true; if (!ptSwapped && VIEWS[h]) ptLabel(h); return; }
-  const target = VIEWS[h] ? h : view;
+  if (ptBusy) { ptQueued = true; if (!ptSwapped) ptLabel(wanted()); return; }
+  const target = wanted();
   if (firstRoute || REDUCED || target === view) { firstRoute = false; doRoute(); return; }
   closeMenu();
   pageTransition(target);
@@ -563,122 +555,131 @@ addEventListener("hashchange", route);
 applyLang();
 route();
 
-/* ===== Intro: a flare launches, bursts, and the brand ignites ===== */
+/* ===== Intro: a rocket climbs the night sky and bursts ===== */
 (function(){
   const intro = $("intro");
   if (!intro) return;
   const root = document.documentElement;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { intro.remove(); return; }
   root.classList.add("intro-lock");
-  $("introSkip").textContent = LANG === "pl" ? "Pomiń" : "Skip";
+  $("introWord").textContent = CONFIG.brand;
 
-  const PAL = ["#3be536", "#ffd400", "#ff3b4e", "#ff4fb8", "#3aa8ff", "#ff8a1f", "#a35cf0"];
-  const word = $("introWord");
-  let li = 0;
-  CONFIG.brand.split(" ").forEach(w => {
-    const wEl = document.createElement("span"); wEl.className = "iw";
-    [...w].forEach(ch => {
-      const s = document.createElement("span"); s.className = "il"; s.textContent = ch;
-      s.style.setProperty("--lc", PAL[li % PAL.length]);
-      s.style.setProperty("--d", (li * 45) + "ms");
-      li++; wEl.appendChild(s);
-    });
-    word.appendChild(wEl);
-  });
+  const cv = $("introFx"), ctx = cv.getContext("2d", { alpha: false, desynchronized: true });
+  const rnd = (a, b) => a + Math.random() * (b - a), TAU = Math.PI * 2;
+  function sprite(rgb, n){                           // pre-rendered glow: one drawImage instead of a gradient per frame
+    const c = document.createElement("canvas"); c.width = c.height = n;
+    const g = c.getContext("2d"), r = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
+    r.addColorStop(0, "rgba(" + rgb + ",1)"); r.addColorStop(.2, "rgba(" + rgb + ",.5)"); r.addColorStop(1, "rgba(" + rgb + ",0)");
+    g.fillStyle = r; g.fillRect(0, 0, n, n); return c;
+  }
+  const headSp = sprite("255,214,150", 64), flashSp = sprite("255,226,180", 128);
 
-  const cv = $("introFx"), ctx = cv.getContext("2d");
-  let W = 0, H = 0, first = true;
+  let W = 0, H = 0, sky = null;
   function fit(){
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = innerWidth; H = innerHeight;
+    const dpr = Math.max(1, Math.min(devicePixelRatio || 1, 2, Math.sqrt(3.4e6 / (W * H))));
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    first = true;
+    sky = document.createElement("canvas"); sky.width = cv.width; sky.height = cv.height;
+    const g = sky.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const bg = g.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#010308"); bg.addColorStop(.6, "#050b12"); bg.addColorStop(1, "#0a1a14");
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    const hz = g.createRadialGradient(W / 2, H, 0, W / 2, H, Math.max(W, H) * .7);
+    hz.addColorStop(0, "rgba(59,229,54,.13)"); hz.addColorStop(1, "rgba(59,229,54,0)");
+    g.fillStyle = hz; g.fillRect(0, 0, W, H);
+    for (let i = Math.min(150, Math.max(40, W * H / 9000)) | 0; i--;) {
+      g.fillStyle = "rgba(255,255,255," + rnd(.15, .7).toFixed(2) + ")";
+      const z = rnd(.5, 1.3); g.fillRect(rnd(0, W), Math.pow(Math.random(), 1.4) * H * .85, z, z);
+    }
+    ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1; ctx.drawImage(sky, 0, 0, W, H);
   }
   fit(); addEventListener("resize", fit);
 
-  const rnd = (a, b) => a + Math.random() * (b - a);
-  const P = [];                       // particles
-  const trail = [];                   // rocket trail
-  const LAUNCH = 800, EXIT = 2900;
-  let t0 = performance.now(), last = t0, burst = false, ended = false, raf = 0;
+  const S = [], LAUNCH = 1150, FIN = 2900;
+  let t0 = 0, last = 0, acc = 0, hx = 0, hy = 0, bx = 0, by = 0, bt = 0, sc = 1;
+  let burst = false, wordOn = false, lineOn = false, closing = false, dead = false, raf = 0;
 
-  function emit(x, y, vx, vy, life, size, color){ P.push({ x, y, px: x, py: y, vx, vy, life, age: 0, size, color }); }
+  function emit(x, y, vx, vy, life, size, c1, c2, drag, g, tw, split){ S.push({ x, y, px: x, py: y, vx, vy, life, age: 0, size, c1, c2, drag, g, tw, split }); }
 
-  function doBurst(x, y){
-    burst = true;
-    intro.classList.add("word");
-    setTimeout(() => intro.classList.add("line"), 800);
-    const sc = Math.min(1.5, Math.max(.6, Math.min(W, H) / 600));   // keep the burst proportional to the screen
-    [[80, 150, 310], [110, 310, 540]].forEach(([n, v0, v1]) => {
-      for (let i = 0; i < n; i++) {
-        const a = (i / n) * Math.PI * 2 + rnd(-.05, .05), v = rnd(v0, v1) * sc;
-        emit(x, y, Math.cos(a) * v, Math.sin(a) * v, rnd(1100, 2000), rnd(1.4, 3), PAL[(Math.random() * PAL.length) | 0]);
-      }
-    });
-    for (let i = 0; i < 40; i++) {      // white glitter
-      const a = rnd(0, Math.PI * 2), v = rnd(40, 300) * sc;
-      emit(x, y, Math.cos(a) * v, Math.sin(a) * v, rnd(700, 1400), rnd(.8, 1.6), "#ffffff");
-    }
+  function explode(x, y, now){
+    burst = true; bx = x; by = y; bt = now;
+    sc = Math.min(1.5, Math.max(.55, Math.min(W, H) / 620));
+    for (let i = 0; i < 120; i++) { const a = i / 120 * TAU + rnd(-.04, .04), v = rnd(130, 310) * sc;       // gold peony
+      emit(x, y, Math.cos(a) * v, Math.sin(a) * v, rnd(1300, 1900), rnd(1.3, 2.4), "#ffd27a", "#ff5a2b", 1.8, 200, false, i % 7 === 0); }
+    for (let i = 0; i < 56; i++) { const a = i / 56 * TAU, v = 190 * sc;                                    // crisp green ring
+      emit(x, y, Math.cos(a) * v, Math.sin(a) * v, rnd(1300, 1500), 1.8, "#6dff68", "#18a33a", 1.8, 200, false, false); }
+    for (let i = 0; i < 54; i++) { const a = rnd(0, TAU), v = rnd(90, 330) * sc;                              // slow drooping willow
+      emit(x, y, Math.cos(a) * v, Math.sin(a) * v, rnd(1900, 2700), 1.2, "#fff1c9", "#ffb347", 1.05, 150, false, false); }
+    for (let i = 0; i < 36; i++) { const a = rnd(0, TAU), v = rnd(30, 300) * sc;                              // glitter
+      emit(x, y, Math.cos(a) * v, Math.sin(a) * v, rnd(800, 1500), rnd(.8, 1.5), "#fff", "#fff", 1.6, 220, true, false); }
   }
 
   function frame(now){
-    if (ended) return;
+    if (dead) return;
     const dt = Math.min((now - last) / 1000, .05); last = now;
     const t = now - t0;
-    ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
-    ctx.fillStyle = first ? "#05080a" : "rgba(5,8,10,.28)";
-    ctx.fillRect(0, 0, W, H); first = false;
-    ctx.globalCompositeOperation = "lighter";
+    ctx.globalCompositeOperation = "source-over";
+    ctx.globalAlpha = 1 - Math.pow(.78, dt * 60);    // same trail length at 60 / 120 / 144 Hz
+    ctx.drawImage(sky, 0, 0, W, H);
+    ctx.globalCompositeOperation = "lighter"; ctx.lineCap = "round";
 
-    if (!burst) {                       // rocket ascent
-      const p = Math.min(t / LAUNCH, 1), e = 1 - Math.pow(1 - p, 3);
-      const x = W / 2 + Math.sin(p * 10) * 5 * (1 - p), y = H + 12 + (H * .45 - H - 12) * e;
-      trail.push({ x, y }); if (trail.length > 22) trail.shift();
-      for (let i = 1; i < trail.length; i++) {
-        const k = i / trail.length;
-        ctx.globalAlpha = k * .9; ctx.strokeStyle = "#ffb347"; ctx.lineWidth = 1 + k * 2.4; ctx.lineCap = "round";
-        ctx.beginPath(); ctx.moveTo(trail[i - 1].x, trail[i - 1].y); ctx.lineTo(trail[i].x, trail[i].y); ctx.stroke();
-      }
-      ctx.globalAlpha = 1; ctx.fillStyle = "#fff";
-      ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2); ctx.fill();
-      for (let i = 0; i < 2; i++) emit(x + rnd(-2, 2), y, rnd(-40, 40), rnd(20, 90), rnd(300, 600), rnd(.8, 1.6), Math.random() < .5 ? "#ffb347" : "#ffffff");
-      if (p >= 1) doBurst(x, y);
+    if (!burst && !closing) {                        // rocket ascent: accelerates, then bursts near its peak
+      const p = Math.min(t / LAUNCH, 1), e = p * p * (2 - p);
+      const x = W / 2 + Math.sin(p * 9) * 4 * (1 - p), y = H + 16 + (H * .4 - H - 16) * e;
+      if (t > 0) { ctx.globalAlpha = 1; ctx.strokeStyle = "#ffd9a0"; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(x, y); ctx.stroke(); }
+      hx = x; hy = y;
+      ctx.globalAlpha = .9; ctx.drawImage(headSp, x - 20, y - 20, 40, 40);
+      ctx.globalAlpha = 1; ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x, y, 2.4, 0, TAU); ctx.fill();
+      for (acc += dt * 150; acc >= 1; acc--) emit(x + rnd(-1.5, 1.5), y + 4, rnd(-35, 35), rnd(20, 110), rnd(350, 750), rnd(.8, 1.6), Math.random() < .5 ? "#ffcf85" : "#fff", "#ff8a1f", 1.4, 160, true, false);
+      if (p >= 1) explode(x, y, now);
     }
 
+    if (burst) {
+      const tb = now - bt;
+      if (tb < 700) { const k = 1 - tb / 700, R = Math.max(W, H) * .75; ctx.globalAlpha = .42 * k * k; ctx.drawImage(flashSp, bx - R, by - R, R * 2, R * 2); }
+      if (tb < 900) { ctx.globalAlpha = (1 - tb / 900) * .5; ctx.lineWidth = 1.5; ctx.strokeStyle = "#fff2d6"; ctx.beginPath(); ctx.arc(bx, by, (1 - Math.exp(-tb / 260)) * Math.min(W, H) * .6, 0, TAU); ctx.stroke(); }
+      if (!wordOn && tb >= 320) { wordOn = true; intro.classList.add("word"); }
+      if (!lineOn && tb >= 760) { lineOn = true; intro.classList.add("line"); }
+      if (tb >= FIN && !closing) finish();
+    }
 
-    for (let i = P.length - 1; i >= 0; i--) {
-      const q = P[i]; q.age += dt * 1000;
-      if (q.age >= q.life) { P.splice(i, 1); continue; }
+    const dm = dt * 1000;
+    for (let i = S.length - 1; i >= 0; i--) {
+      const q = S[i]; q.age += dm;
+      if (q.age >= q.life) { S[i] = S[S.length - 1]; S.pop(); continue; }
+      if (q.split && q.age > q.life * .55) {         // crossette: some stars split once, mid-air
+        q.split = false;
+        for (let k = 0; k < 4; k++) { const a = rnd(0, TAU), v = rnd(40, 110) * sc; emit(q.x, q.y, q.vx * .3 + Math.cos(a) * v, q.vy * .3 + Math.sin(a) * v, rnd(450, 800), 1.1, "#fff", "#ffd27a", 1.5, 200, true, false); }
+      }
       q.px = q.x; q.py = q.y;
-      const drag = Math.exp(-1.5 * dt);
-      q.vx *= drag; q.vy = q.vy * drag + 230 * dt;
+      const d = Math.exp(-q.drag * dt);
+      q.vx *= d; q.vy = q.vy * d + q.g * dt;
       q.x += q.vx * dt; q.y += q.vy * dt;
-      const a = 1 - q.age / q.life;
-      ctx.globalAlpha = a * a; ctx.strokeStyle = q.color; ctx.lineWidth = q.size; ctx.lineCap = "round";
+      const k = q.age / q.life, a = 1 - k;
+      ctx.globalAlpha = a * a * (q.tw ? .5 + Math.random() * .5 : 1);
+      ctx.strokeStyle = k < .55 ? q.c1 : q.c2; ctx.lineWidth = q.size;
       ctx.beginPath(); ctx.moveTo(q.px, q.py); ctx.lineTo(q.x, q.y); ctx.stroke();
     }
-
-    if (t >= EXIT) { finish(); return; }
     raf = requestAnimationFrame(frame);
   }
 
   function finish(){
-    if (ended) return; ended = true;
-    cancelAnimationFrame(raf);
-    intro.classList.add("out");
+    if (closing) return; closing = true;
+    intro.classList.add("out");                      // intro dissolves into the page while the hero animates in
     root.classList.add("after-intro");
-    enter(view);                        // hero is revealed as the curtain lifts
-    const done = () => { intro.remove(); root.classList.remove("intro-lock"); removeEventListener("resize", fit); };
-    intro.addEventListener("transitionend", e => { if (e.target === intro && e.propertyName === "transform") done(); });
-    setTimeout(() => { if (intro.isConnected) done(); }, 1500);
+    enter(view);
+    const done = () => { if (dead) return; dead = true; cancelAnimationFrame(raf); intro.remove(); root.classList.remove("intro-lock"); removeEventListener("resize", fit); };
+    intro.addEventListener("transitionend", e => { if (e.target === intro && e.propertyName === "opacity") done(); });
+    setTimeout(done, 1500);
     setTimeout(() => root.classList.remove("after-intro"), 2500);
   }
 
   intro.addEventListener("click", finish);
-  addEventListener("keydown", e => { if (!ended && (e.key === "Escape" || e.key === "Enter" || e.key === " ")) { e.preventDefault(); finish(); } });
-  setTimeout(finish, EXIT + 4000);      // safety net
-  raf = requestAnimationFrame(now => { t0 = last = now; frame(now); });
+  addEventListener("keydown", e => { if (!closing && (e.key === "Escape" || e.key === "Enter" || e.key === " ")) { e.preventDefault(); finish(); } });
+  setTimeout(finish, LAUNCH + FIN + 5000);           // safety net
+  const go = () => { if (!dead && !closing) raf = requestAnimationFrame(now => { t0 = last = now; frame(now); }); };
+  Promise.race([document.fonts ? document.fonts.load('700 1em "Barlow Condensed"') : 0, new Promise(r => setTimeout(r, 700))]).then(go, go);
 })();
 </script>
 </body>
